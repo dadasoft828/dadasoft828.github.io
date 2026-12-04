@@ -80,6 +80,7 @@ th{background:#ffe3a8}
 .note{font-size:14px;color:#8a6a55}
 #rankM{z-index:7}
 #shopM{z-index:8}
+#ydM{z-index:6}
 .crs{display:grid;gap:6px;margin:8px 0;text-align:left}
 .crs button{display:flex;flex-direction:column;gap:1px;font:17px Jua,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--out);border-radius:14px;padding:7px 12px;cursor:pointer;text-align:left;min-height:48px}
 .crs button span{font-size:13px;color:#8a6a55;line-height:1.35}
@@ -123,7 +124,7 @@ details.how summary{cursor:pointer;font-size:15px;color:#8a6a55;min-height:32px;
   </header>
   <div id="stage">
     <canvas id="cv" aria-label="골프 코스. 화면을 누른 채 공을 보낼 방향으로 끌었다 놓으면 공을 칩니다." width="2561" height="886"></canvas>
-    <div class="tv" aria-live="polite"><div class="tvTop"><b id="tvHole">HOLE 1</b><span id="tvPar">PAR 4</span><span id="tvYds">— YDS</span><span class="tvWind" id="tvWind"></span></div><div class="tvBot"><span class="pl">🐿️ 다다</span><b id="tvToPar">E</b><span id="tvThru">0타</span></div></div>
+    <div class="tv" aria-live="polite"><div class="tvTop"><b id="tvHole">HOLE 1</b><span id="tvPar">PAR 4</span><span id="tvYds">— M</span><span class="tvWind" id="tvWind"></span></div><div class="tvBot"><span class="pl">🐿️ 다다</span><b id="tvToPar">E</b><span id="tvThru">0타</span></div></div>
     <div class="shot" id="shot" role="status"></div>
     <button class="club" id="club" type="button" aria-label="클럽 바꾸기"></button>
     <div class="zoom" id="zoomBox"><button id="zIn" type="button" aria-label="확대">＋</button><span id="zLv">1.0×</span><button id="zOut" type="button" aria-label="축소">－</button></div>
@@ -134,14 +135,16 @@ details.how summary{cursor:pointer;font-size:15px;color:#8a6a55;min-height:32px;
         <img src="data:image/webp;base64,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" alt="골프채를 든 다다">
         <h1>다다 골프</h1>
         <p class="attend" id="attend" role="status"></p>
-        <p>코스를 고르고 6홀 라운드를 돌아요!</p>
-        <div class="crs" id="crs" role="group" aria-label="코스 고르기"><button type="button" aria-pressed="false"><b style="font-weight:normal">다다 오리지널 <small style="color:#8a6a55">· 파 23</small></b><span>다다가 처음 만든 6홀</span></button><button type="button" aria-pressed="false"><b style="font-weight:normal">올드 링크스 <small style="color:#8a6a55">· 파 25</small></b><span>세인트 앤드루스 올드 코스 스타일 · 바람과 팟벙커의 링크스</span></button><button type="button" aria-pressed="false"><b style="font-weight:normal">조지아 파인즈 <small style="color:#8a6a55">· 파 24</small></b><span>오거스타 내셔널 스타일 · 진달래와 소나무, 아멘 코너</span></button><button type="button" aria-pressed="true"><b style="font-weight:normal">퍼시픽 클리프 <small style="color:#8a6a55">· 파 23</small></b><span>페블 비치 골프 링크스 스타일 · 태평양 절벽 위 홀</span></button><button type="button" aria-pressed="false"><b style="font-weight:normal">파인 밸리 샌즈 <small style="color:#8a6a55">· 파 23</small></b><span>파인 밸리 골프 클럽 스타일 · 모래 황무지 속 페어웨이 섬</span></button><button type="button" aria-pressed="false"><b style="font-weight:normal">사이프러스 곶 <small style="color:#8a6a55">· 파 23</small></b><span>사이프러스 포인트 클럽 스타일 · 사구와 바다 위 파3</span></button></div>
+        <p class="attend" id="shareNote" role="status" style="background:#e3f3ff;border-color:#6fb3e8"></p>
+        <p>코스를 고르고 라운드를 돌아요!</p>
+        <div class="crs" id="crs" role="group" aria-label="코스 고르기"><button type="button" aria-pressed="false"><b style="font-weight:normal">다다 오리지널 <small style="color:#8a6a55">· 파 23</small></b><span>다다가 처음 만든 6홀</span></button><button type="button" aria-pressed="false"><b style="font-weight:normal">올드 링크스 <small style="color:#8a6a55">· 파 25</small></b><span>바람과 팟벙커의 링크스</span></button><button type="button" aria-pressed="false"><b style="font-weight:normal">조지아 파인즈 <small style="color:#8a6a55">· 파 24</small></b><span>진달래와 소나무, 아멘 코너</span></button><button type="button" aria-pressed="true"><b style="font-weight:normal">퍼시픽 클리프 <small style="color:#8a6a55">· 파 23</small></b><span>태평양 절벽 위 홀</span></button><button type="button" aria-pressed="false"><b style="font-weight:normal">파인 밸리 샌즈 <small style="color:#8a6a55">· 파 23</small></b><span>모래 황무지 속 페어웨이 섬</span></button><button type="button" aria-pressed="false"><b style="font-weight:normal">사이프러스 곶 <small style="color:#8a6a55">· 파 23</small></b><span>사구와 바다 위 파3</span></button></div>
         <button class="btn" id="start" type="button">라운드 시작 ⛳</button>
         <button class="btn ch" id="chBtn" type="button">🎯 오늘의 홀인원 챌린지</button>
         <button class="btn ghost" id="introRank" type="button">🏆 순위</button>
+        <button class="btn ghost" id="ydBtn" type="button">📒 야디지북</button>
         <details class="how"><summary>❔ 치는 법</summary>
           <p>👆 공을 보낼 방향으로 <b>끌었다 놓으면</b> 다다가 쳐요. 길게 끌수록 멀리 가요.</p>
-          <p>⭕ 끄는 동안 공 둘레의 <b>링이 줄어들어요</b>. 링이 안쪽 원에 딱 닿을 때 놓으면 <b>PERFECT</b>! 더 곧고 멀리 날아가요.</p>
+          <p>⭕ 끄는 동안 공 둘레의 <b>링이 줄어들어요</b>. 링이 안쪽 원에 딱 닿을 때 놓으면 <b>PERFECT</b>! 공이 더 곧게, 계산한 거리 그대로 날아가요.</p>
           <p>💨 바람은 홀마다 다르고 <b>샷마다 조금씩 바뀌어요</b>. 왼쪽 위 바람 화살표를 보고, 조준선 끝의 <b>파란 화살표</b>만큼 밀린다고 생각하고 조준을 틀어 주세요.</p>
           <p>⛳ 그린은 울퉁불퉁해서 <b>퍼팅이 휘어요</b>. 그린 위 <b>흐르는 하얀 점</b>이 공이 흘러가는 쪽이고, 점이 빠를수록 경사가 급해요. 밝은 곳이 높고 어두운 곳이 낮아요.</p>
           <p>🔍 두 손가락으로 벌리거나 ＋ 버튼으로 확대해요. 그린 위에서는 저절로 가까이 보여 주고, 끄는 동안에는 손가락 반대쪽에 <b>돋보기 창</b>이 떠서 홀이 가려지지 않아요.</p>
@@ -181,6 +184,21 @@ details.how summary{cursor:pointer;font-size:15px;color:#8a6a55;min-height:32px;
         <button class="btn big" id="chAgain" type="button">바로 다시! 🔁</button>
         <button class="btn ghost" id="chRank" type="button">🏆 챌린지 순위</button>
         <button class="btn ghost" id="chExit" type="button">나가기</button>
+      </div>
+    </div>
+
+    <div class="modal" id="ydM">
+      <div class="card">
+        <h2>📒 야디지북</h2>
+        <p>내가 그린 코스로 필드 나가기 전 연습 라운드를 돌아요. 이 기기에만 저장되고 순위에는 올라가지 않아요.</p>
+        <div class="crs" id="ydList" role="group" aria-label="야디지북 코스 고르기"></div>
+        <p class="note" id="ydEmpty"></p>
+        <button class="btn" id="ydStart" type="button">이 코스로 라운드 ⛳</button>
+        <a class="btn ghost" href="golf-editor.html" style="display:inline-flex;align-items:center;text-decoration:none">🛠️ 코스 에디터</a>
+        <details class="how"><summary>📥 코스 가져오기</summary><p>다른 기기 에디터의 "코스 JSON 복사" 내용이나 받은 링크를 붙여넣어요.</p>
+          <textarea id="myJson" style="width:100%;min-height:70px;border:2px solid var(--out);border-radius:10px;font:12px monospace" aria-label="내 코스 JSON"></textarea>
+          <button class="btn" id="myImp" type="button" style="font-size:16px;min-height:40px">가져오기</button><p id="myMsg" class="note" role="status"></p></details>
+        <button class="btn ghost" id="ydClose" type="button">닫기</button>
       </div>
     </div>
 
@@ -457,6 +475,8 @@ return{canvas:off,render,setQ,offset,W,H};
 })();
 
 </script>
+<!-- 코스 파일은 자주 바뀌므로 10분 단위로 새로 받아요(브라우저 캐시 방지) -->
+<script>document.write('<script src="golf-courses.js?v='+Math.floor(Date.now()/600000)+'" onerror="window.DADA_COURSES=window.DADA_COURSES||[]"><\/script>')</script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -464,7 +484,7 @@ const HAPPY='data:image/webp;base64,UklGRvotAABXRUJQVlA4WAoAAAAQAAAAnwAAxwAAQUxQ
 const cv=$('cv'),ctx=cv.getContext('2d');
 let dd={fx:0,fy:0,face:'happy',faceT:0,walk:null,turnT:0,jump:0,s:0,down:false,psi:0},swing=null;
 const DOWN=.17,THRU=.32,HOLD=.55;
-const BR=7,CUP=13.5,KD=.42,G=.14,YD=.25,TS=1.5;
+const BR=7,CUP=10,KD=.42,G=.14,YD=.25,MU=.25*.9144,TS=1.5;
 const OUT='#4a2410';
 const BC={r:'#e94b4b',y:'#f6d33c',b:'#3f8be0',p:'#ec5fa8',g:'#5cc06b',v:'#9b5fd1'};
 const E=(x,y,rx,ry,r=0)=>({x,y,rx,ry,r});
@@ -502,6 +522,7 @@ function lie(h,x,y){if(x<0||y<0||x>h.w||y>h.h||h.oob.some(r=>inRect(r,x,y)))retu
   if(h.road.some(r=>segD(x,y,r)<r[4]/2))return'road';if(h.fair.some(e=>inE(e,x,y)))return'fair';
   if(h.water.some(e=>inE(e,x,y))||h.ocean.some(e=>inE(e,x,y)))return'water';if(h.gorse.some(e=>inE(e,x,y)))return'gorse';
   if(Math.abs(x-h.tee[0])<46&&Math.abs(y-h.tee[1])<34)return'tee';return'rough'}
+const mD=u=>{const m=u*MU;return m<10?m.toFixed(1)+'m':Math.round(m)+'m'};   // 거리 표시: 미터 (10m 안쪽은 소수 한 자리)
 const LIE={green:'그린',fringe:'프린지',fair:'페어웨이',tee:'티',rough:'러프',sand:'벙커',pot:'팟벙커',road:'도로',gorse:'덤불',water:'해저드',ob:'OB'};
 // 나무 자동 배치 (홀마다 같은 모양이 나오도록 시드 고정)
 function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -525,7 +546,7 @@ function mk(o){const h={name:o.name.replace(/[「」]/g,''),par:o.par,w:o.w||900
   return h}
 const COURSES={
  dada:{name:'다다 오리지널',sub:'다다가 처음 만든 6홀',holes:null},
- old:{name:'올드 링크스',sub:'세인트 앤드루스 올드 코스 스타일 · 바람과 팟벙커의 링크스',holes:[
+ old:{name:'올드 링크스',sub:'바람과 팟벙커의 링크스',holes:[
   mk({name:'1번 「번(Burn)」',par:4,w:1000,h:1760,path:[[500,1640],[510,900],[520,250]],fw:270,g:[140,95],cup:[10,0],tn:0,tstyle:'none',
     water:[[520,410,360,24,.04]],gorse:[[90,1300,70],[930,1100,80],[120,700,60]],oob:[[0,0,1000,60,'town']],wind:[.006,0],slope:[0,.006],gallery:1}),
   mk({name:'5번 「홀 오크로스」',par:5,w:1000,h:2300,path:[[450,2180],[480,1500],[560,900],[580,300]],fw:210,g:[215,110,.1],cup:[-90,10],tn:0,tstyle:'none',
@@ -539,7 +560,7 @@ const COURSES={
   mk({name:'18번 「톰 모리스」',par:4,w:1000,h:1700,path:[[480,1600],[500,700],[500,260]],fw:330,g:[140,85],tn:0,tstyle:'none',
     water:[[480,1440,390,22,0]],bridge:[400,1440,0],oob:[[880,0,120,1700,'town'],[0,0,1000,70,'town']],zones:[[500,390,130,46,0,0,.016]],wind:[-.006,0],gallery:2}),
  ]},
- augusta:{name:'조지아 파인즈',sub:'오거스타 내셔널 스타일 · 진달래와 소나무, 아멘 코너',holes:[
+ augusta:{name:'조지아 파인즈',sub:'진달래와 소나무, 아멘 코너',holes:[
   mk({name:'11번 「화이트 독우드」',par:4,w:900,h:2300,path:[[520,2200],[480,1300],[540,400]],fw:170,g:[120,90,.2],tstyle:'pine',tn:1.4,azalea:true,
     water:[[330,420,150,110]],sand:[[690,320,50,30]],slope:[-.009,.004]}),
   mk({name:'12번 「골든 벨」',par:3,w:900,h:1000,path:[[450,900],[460,300]],g:[150,55,-.08],tstyle:'pine',tn:1.4,azalea:true,
@@ -553,7 +574,7 @@ const COURSES={
   mk({name:'18번 「홀리」',par:4,w:900,h:2050,path:[[480,1950],[500,1150],[600,300]],fw:150,g:[130,90],tstyle:'pine',tn:1.6,azalea:true,
     sand:[[350,1050,70,45],[390,960,55,40],[470,330,50,35],[735,260,35,25]],slope:[0,.01],gallery:2}),
  ]},
- pebble:{name:'퍼시픽 클리프',sub:'페블 비치 골프 링크스 스타일 · 태평양 절벽 위 홀',holes:[
+ pebble:{name:'퍼시픽 클리프',sub:'태평양 절벽 위 홀',holes:[
   mk({name:'7번 「작은 바다 파3」',par:3,w:900,h:800,path:[[430,720],[470,230]],g:[80,60],tstyle:'cypress',tn:.3,
     ocean:{side:'right',at:640},ocean2:[[450,-300,700,420]],sand:[[380,262,35,25],[560,282,30,22],[480,322,40,20],[400,180,30,20]],wind:[.008,-.008]}),
   mk({name:'8번 「절벽 넘기기」',par:4,w:900,h:1900,path:[[420,1800],[400,1150],[430,340]],fw:170,g:[110,80],tstyle:'cypress',tn:.4,
@@ -567,7 +588,7 @@ const COURSES={
   mk({name:'4번 「해안 파4」',par:4,w:900,h:1550,path:[[400,1450],[430,800],[480,330]],fw:160,g:[95,70],tstyle:'cypress',tn:.4,
     ocean:{side:'right',at:700},sand:[[440,750,60,30],[600,330,35,25]],wind:[.005,0]}),
  ]},
- pine:{name:'파인 밸리 샌즈',sub:'파인 밸리 골프 클럽 스타일 · 모래 황무지 속 페어웨이 섬',holes:[
+ pine:{name:'파인 밸리 샌즈',sub:'모래 황무지 속 페어웨이 섬',holes:[
   mk({name:'2번 「모래 언덕 너머」',par:4,w:900,h:1650,path:[[470,1560],[470,900],[470,300]],fw:120,g:[110,80],tstyle:'pine',tn:1.8,
     sand:[[470,1300,330,120],[470,455,260,85],[300,900,90,220],[650,800,90,260]]}),
   mk({name:'5번 「긴 파3」',par:3,w:900,h:1200,path:[[450,1100],[450,280]],g:[120,95],tstyle:'pine',tn:1.8,
@@ -581,7 +602,7 @@ const COURSES={
   mk({name:'18번 「마지막 다리」',par:4,w:900,h:2100,path:[[480,2000],[460,1200],[500,350]],fw:140,g:[130,85],tstyle:'pine',tn:1.6,
     water:[[480,620,320,60]],sand:[[360,1150,60,90],[600,1050,60,80],[380,350,45,30],[620,320,40,30]],gallery:2}),
  ]},
- cypress:{name:'사이프러스 곶',sub:'사이프러스 포인트 클럽 스타일 · 사구와 바다 위 파3',holes:[
+ cypress:{name:'사이프러스 곶',sub:'사구와 바다 위 파3',holes:[
   mk({name:'15번 「바다 건너 파3」',par:3,w:900,h:900,path:[[420,800],[470,270]],g:[95,75],tstyle:'cypress',tn:.6,gcol:'ice',
     ocean:{side:'right',at:760},ocean2:[[450,530,310,110,-.15],[450,-250,700,370]],sand:[[360,260,35,30],[580,240,30,25],[470,350,40,18],[400,190,30,20]],
     trees:[[300,800,60],[620,820,55],[650,200,60]],wind:[.008,-.004]}),
@@ -600,10 +621,53 @@ const COURSES={
 };
 
 COURSES.dada.holes=DADA_HOLES;
-Object.entries(COURSES).forEach(([cid0,C],ci)=>C.holes.forEach((h,hi)=>{
+// ---- 배포 코스: golf-courses.js(코스 에디터의 '배포 파일')에 든 코스. 모든 사람의 메인 코스 목록·순위·챌린지에 들어가요 ----
+function cleanHole(q,i){const N=v=>{v=+v;if(!isFinite(v))throw Error('숫자 오류');return v},cl=(v,a,b)=>Math.min(b,Math.max(a,v)),
+    E5=e=>{if(!e)throw Error('모양 없음');return E(N(e.x),N(e.y),cl(N(e.rx),4,3000),cl(N(e.ry),4,3000),N(e.r||0))},L=(a,f,m)=>(Array.isArray(a)?a.slice(0,m):[]).map(f),P2=a=>[N(a[0]),N(a[1])];
+  const h={name:String(q.name||`${i+1}번 홀`).slice(0,20),par:[3,4,5].includes(+q.par)?+q.par:4,w:cl(N(q.w),300,6000),h:cl(N(q.h),300,9000),tee:P2(q.tee),cup:P2(q.cup),green:E5(q.green),
+    fair:L(q.fair,E5,80),sand:L(q.sand,E5,80),water:L(q.water,E5,40),trees:L(q.trees,t=>({x:N(t.x),y:N(t.y),r:cl(N(t.r),5,200)}),300),ocean:[],pots:[],gorse:[],oob:[],road:[],slopes:[],wind:[0,0],
+    slope:Array.isArray(q.slope)?P2(q.slope):[0,0],tstyle:['oak','pine','cypress'].includes(q.tstyle)?q.tstyle:'oak',tn:q.tn?1:0,azalea:false,gcol:'gorse',bridge:null,gallery:0,custom:1};
+  if(q.hgrid){const n=+q.hgrid.n;if(n>=2&&n<=64&&Array.isArray(q.hgrid.d)&&q.hgrid.d.length===n*n)h.hgrid={n,d:q.hgrid.d.map(v=>cl(N(v),0,1)),amp:cl(N(q.hgrid.amp),0,50)}}
+  return h}
+(Array.isArray(window.DADA_COURSES)?window.DADA_COURSES:[]).slice(0,40).forEach(c=>{try{const id=String(c.id||'').replace(/[^a-z0-9_-]/gi,'').slice(0,24);
+  if(!id||!Array.isArray(c.holes)||!c.holes.length||COURSES['x_'+id])return;COURSES['x_'+id]={name:String(c.name||'새 코스').slice(0,20),sub:String(c.sub||'').slice(0,60),holes:c.holes.slice(0,18).map(cleanHole)}}
+  catch(e){console.warn('배포 코스를 읽지 못했어요:',c&&c.name,e)}});
+// ---- 내 코스: 코스 에디터(golf-editor.html)에서 만든 코스. 이 기기에만 저장되고 순위·챌린지에는 들어가지 않음 ----
+try{const my=JSON.parse(localStorage.getItem('dada_golf_mycourses')||'[]');(Array.isArray(my)?my:[]).forEach(c=>{if(!c||!Array.isArray(c.game)||!c.game.length||!c.id)return;
+  COURSES['my_'+c.id]={name:String(c.name||'내 코스').slice(0,20),sub:`내 코스 · ${c.game.length}홀 · 이 기기에만 저장`,mine:true,holes:JSON.parse(JSON.stringify(c.game))}})}catch(e){}
+// ---- 공유받은 코스: 다른 사람이 보낸 링크로 연 코스. 이 기기에 보관, 순위·챌린지 제외 ----
+const SHKEY='dada_golf_shared';
+function addShared(c){COURSES['sh_'+c.id]={name:c.name,sub:`${c.by||'익명'}님이 만든 코스 · 공유받음 · ${c.holes.length}홀`,mine:true,shared:true,holes:JSON.parse(JSON.stringify(c.holes))};return'sh_'+c.id}
+try{const sh=JSON.parse(localStorage.getItem(SHKEY)||'[]');(Array.isArray(sh)?sh:[]).forEach(c=>{if(c&&c.id&&Array.isArray(c.holes)&&c.holes.length)addShared(c)})}catch(e){}
+// ---- 공유 코드: 코스를 짧게 줄여(deflate) 링크에 담음. 서버 없이 링크만 있으면 누구나 칠 수 있어요 ----
+const B64=u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const UNB64=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');const s=atob(t);return Uint8Array.from(s,c=>c.charCodeAt(0))};
+async function packCourse(o){const raw=new TextEncoder().encode(JSON.stringify(o));if(typeof CompressionStream==='undefined')return'j'+B64(raw);
+  return'z'+B64(new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()))}
+async function unpackCourse(code){const k=code[0],b=UNB64(code.slice(1));let raw=b;
+  if(k==='z'){if(typeof DecompressionStream==='undefined')throw Error('이 브라우저는 공유 코드를 열 수 없어요');raw=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())}
+  else if(k!=='j')throw Error('공유 코드가 아니에요');return JSON.parse(new TextDecoder().decode(raw))}
+const codeOf=t=>{t=String(t||'').trim();const m=t.match(/[#&]c=([A-Za-z0-9_-]+)/);return m?m[1]:/^[zj][A-Za-z0-9_-]{20,}$/.test(t)?t:null};
+// 남이 만든 데이터라 모든 값을 검사해서 숫자·정해진 값만 받아들임
+function fromShare(o){if(!o||o.v!==1||!Array.isArray(o.h)||!o.h.length||o.h.length>18)throw Error('코스 내용이 올바르지 않아요');
+  const N=v=>{v=+v;if(!isFinite(v))throw Error('코스 숫자가 올바르지 않아요');return v},E5=a=>{if(!Array.isArray(a)||a.length<5)throw Error('코스 모양이 올바르지 않아요');return E(N(a[0]),N(a[1]),Math.min(3000,Math.max(4,N(a[2]))),Math.min(3000,Math.max(4,N(a[3]))),N(a[4]))},
+    L=(a,f,m)=>(Array.isArray(a)?a.slice(0,m):[]).map(f),P2=a=>{if(!Array.isArray(a))throw Error('코스 위치가 올바르지 않아요');return[N(a[0]),N(a[1])]};
+  const holes=o.h.map((q,i)=>{const hole={name:`${i+1}번 홀`,par:[3,4,5].includes(+q.p)?+q.p:4,w:Math.min(6000,Math.max(300,N(q.w))),h:Math.min(9000,Math.max(300,N(q.h))),tee:P2(q.t),cup:P2(q.c),green:E5(q.g),
+      fair:L(q.f,E5,80),sand:L(q.s,E5,80),water:L(q.wa,E5,40),trees:L(q.tr,a=>({x:N(a[0]),y:N(a[1]),r:Math.min(200,Math.max(5,N(a[2])))}),300),ocean:[],pots:[],gorse:[],oob:[],road:[],slopes:[],wind:[0,0],
+      slope:q.sl?P2(q.sl):[0,0],tstyle:['oak','pine','cypress'].includes(q.ts)?q.ts:'oak',tn:q.tn?1:0,azalea:false,gcol:'gorse',bridge:null,gallery:0,custom:1};
+    if(q.hg){const n=+q.hg.n;if(!(n>=2&&n<=64)||!Array.isArray(q.hg.d)||q.hg.d.length!==n*n)throw Error('그린 경사 정보가 올바르지 않아요');hole.hgrid={n,d:q.hg.d.map(v=>Math.max(0,Math.min(100,N(v)))/100),amp:Math.min(50,Math.max(0,N(q.hg.a)))}}
+    return hole});
+  return{name:String(o.n||'공유 코스').slice(0,20)||'공유 코스',by:String(o.b||'').slice(0,12),holes}}
+const hashId=t=>{let x=5381;for(let i=0;i<t.length;i++)x=((x*33)^t.charCodeAt(i))>>>0;return x.toString(36)};
+async function openShared(code){let o;try{o=await unpackCourse(code)}catch(e){throw Error('링크가 잘렸거나 망가졌어요. 다시 받아 주세요')}const c=fromShare(o);c.id=hashId(code);
+  let sh=[];try{sh=JSON.parse(localStorage.getItem(SHKEY)||'[]');if(!Array.isArray(sh))sh=[]}catch(e){}
+  sh=sh.filter(x=>x&&x.id!==c.id);sh.push(c);try{localStorage.setItem(SHKEY,JSON.stringify(sh.slice(-30)))}catch(e){}
+  const id=addShared(c);prepCourse(id,COURSES[id],50+parseInt(c.id,36)%997);return{id,c}}
+
+function prepCourse(cid0,C,ci){C.holes.forEach((h,hi)=>{
   ['fair','sand','water','ocean','pots','gorse','oob','road','slopes'].forEach(k=>h[k]=h[k]||[]);h.wind=h.wind||[0,0];h.tstyle=h.tstyle||'oak';if(h.tn==null)h.tn=1;h.cid=cid0;h.hi=hi;
   // 퍼팅 그린 넓히기 (약 40%, 너무 큰 그린은 +55까지): 홀 위치는 비율대로, 그린 옆 벙커·경사 구역은 늘어난 만큼 바깥으로
-  {const g=h.green,ox=g.rx,oy=g.ry,fx=Math.min(ox*1.4,ox+55)/ox,fy=Math.min(oy*1.4,oy+45)/oy,c=Math.cos(g.r),sn=Math.sin(g.r);
+  if(!h.custom){const g=h.green,ox=g.rx,oy=g.ry,fx=Math.min(ox*1.4,ox+55)/ox,fy=Math.min(oy*1.4,oy+45)/oy,c=Math.cos(g.r),sn=Math.sin(g.r);
    const loc=(x,y)=>{const dx=x-g.x,dy=y-g.y;return[dx*c+dy*sn,-dx*sn+dy*c]},wor=(u,v)=>[u*c-v*sn,u*sn+v*c];
    {const [u,v]=loc(h.cup[0],h.cup[1]),d=wor(u*fx,v*fy);h.cup=[g.x+d[0],g.y+d[1]]}
    const out=e=>{const [u,v]=loc(e.x,e.y),q=Math.hypot(u/ox,v/oy);if(q<.05||q>2.8)return;const d=wor(u/q*(fx-1),v/q*(fy-1));e.x+=d[0];e.y+=d[1]};
@@ -612,13 +676,14 @@ Object.entries(COURSES).forEach(([cid0,C],ci)=>C.holes.forEach((h,hi)=>{
   const ok=(x,y,r)=>lie(h,x,y)==='rough'&&!h.fair.some(e=>inE(e,x,y,r+55))&&!inE(h.green,x,y,r+110)&&!h.sand.some(e=>inE(e,x,y,r+20))&&!h.water.some(e=>inE(e,x,y,r+10))
     &&!h.ocean.some(e=>inE(e,x,y,r+30))&&!h.pots.some(e=>inE(e,x,y,r+10))&&Math.hypot(x-h.tee[0],y-h.tee[1])>r+120&&!h.trees.some(t=>Math.hypot(t.x-x,t.y-y)<t.r+r*.6);
   if(h.tn>0)for(let y=120;y<h.h-80;y+=95/h.tn)for(const side of[0,1])for(let k=0;k<3;k++){const r=(h.tstyle==='pine'?36:42)+R()*28,x=side?h.w-40-R()*190:40+R()*190;if(ok(x,y+R()*40,r)){h.trees.push({x,y,r});break}}
-  h.yds=Math.round(Math.hypot(h.cup[0]-h.tee[0],h.cup[1]-h.tee[1])*YD/5)*5+(h.par===5?60:0)}));
+  h.yds=Math.round(Math.hypot(h.cup[0]-h.tee[0],h.cup[1]-h.tee[1])*YD/5)*5+(h.par===5?60:0);h.m=Math.round(h.yds*.9144/5)*5})}
+Object.entries(COURSES).forEach(([cid0,C],ci)=>prepCourse(cid0,C,ci));
 let cid='dada',HOLES=COURSES.dada.holes;
 let mode='round';
 function setCourse(id){if(!COURSES[id])id='dada';cid=id;HOLES=COURSES[id].holes;mode='round'}
 const kstDay=(o=0)=>new Date(Date.now()+9*3600e3+o*864e5).toISOString().slice(0,10);
 function chHole(){const d=kstDay();let x=0;for(const ch of d)x=(x*31+ch.charCodeAt(0))>>>0;x=(x^(x>>>7))*2654435761>>>0;return CH_LIST[x%CH_LIST.length]}
-const CH_LIST=[];Object.values(COURSES).forEach(C=>C.holes.forEach(h=>{if(h.par===3)CH_LIST.push(h)}));
+const CH_LIST=[];Object.values(COURSES).forEach(C=>{if(!C.mine)C.holes.forEach(h=>{if(h.par===3)CH_LIST.push(h)})});
 // 클럽
 // 아마추어 상급자 기준 풀스윙 캐리(1 = 0.25야드): 드라이버 215Y · 3번 우드 195Y · 7번 아이언 145Y · 피칭 105Y · 샌드 75Y
 // sp = 첫 바운드 때 남는 속도 비율(백스핀). 짧은 채일수록 떨어진 자리에서 빨리 멈춰요
@@ -644,16 +709,23 @@ function newWind(){const b=baseWind(HOLES[hole]);if(mode==='ch'){wind=b.slice();
 const windMs=()=>Math.round(Math.hypot(...wind)*800);
 // ---- 그린 굴곡: 홀마다 같은 모양 (기본 기울기 + 작은 언덕·골짜기 2~4개) ----
 // 가속도 = 공이 흘러가는 방향(내리막). 최대 .0145로 막아서 공이 그린 위에서 꼭 멈추게 (구름 저항 .016보다 작게)
-function greenOf(h){if(h._gf)return h._gf;let sd=h.hi*977+31;for(const ch of h.cid)sd=(sd*37+ch.charCodeAt(0))|0;const R=rng(sd),g=h.green;
+// 경사 이미지로 만든 그린(내 코스): 그린 안쪽 좌표(u,v ∈ -1..1)의 높이 격자를 부드럽게 이어서 씀
+function gridH(h,x,y){const g=h.green,G=h.hgrid,n=G.n,c=Math.cos(g.r),s2=Math.sin(g.r),dx=x-g.x,dy=y-g.y;
+  const u=Math.max(-1,Math.min(1,(dx*c+dy*s2)/g.rx)),v=Math.max(-1,Math.min(1,(-dx*s2+dy*c)/g.ry)),fx=(u+1)/2*(n-1),fy=(v+1)/2*(n-1);
+  const i=Math.min(n-2,Math.floor(fx)),j=Math.min(n-2,Math.floor(fy)),a=fx-i,b=fy-j,D=G.d,q=(ii,jj)=>D[jj*n+ii];
+  return G.amp*((q(i,j)*(1-a)+q(i+1,j)*a)*(1-b)+(q(i,j+1)*(1-a)+q(i+1,j+1)*a)*b)}
+function greenOf(h){if(h._gf)return h._gf;if(h.hgrid&&h.hgrid.d&&h.hgrid.n>1)return h._gf={base:[0,0],bumps:[],grid:1};let sd=h.hi*977+31;for(const ch of h.cid)sd=(sd*37+ch.charCodeAt(0))|0;const R=rng(sd),g=h.green;
   let base=[h.slope[0]*.55,h.slope[1]*.55];const bm=Math.hypot(...base);if(bm>.006)base=base.map(v=>v*.006/bm);
   const bumps=[],n=2+Math.floor(R()*3),c=Math.cos(g.r),sn=Math.sin(g.r);
   for(let i=0;i<n;i++){const th=R()*Math.PI*2,rad=Math.sqrt(R())*.8,lx=Math.cos(th)*rad*g.rx,ly=Math.sin(th)*rad*g.ry;
     bumps.push({x:g.x+lx*c-ly*sn,y:g.y+lx*sn+ly*c,s:Math.min(g.rx,g.ry)*(.35+R()*.35),a:(R()<.5?-1:1)*(.004+R()*.005)})}
   return h._gf={base,bumps}}
-function greenAcc(h,x,y){const G=greenOf(h);let ax=G.base[0],ay=G.base[1];
+function greenAcc(h,x,y){const G=greenOf(h);
+  if(G.grid){const e=2;let ax=-(gridH(h,x+e,y)-gridH(h,x-e,y))/(2*e),ay=-(gridH(h,x,y+e)-gridH(h,x,y-e))/(2*e);const m=Math.hypot(ax,ay);if(m>.0145){ax*=.0145/m;ay*=.0145/m}return[ax,ay]}
+ let ax=G.base[0],ay=G.base[1];
   for(const b of G.bumps){const dx=x-b.x,dy=y-b.y,e=Math.exp(-(dx*dx+dy*dy)/(2*b.s*b.s)),k=b.a/.607*e/b.s;ax+=k*dx;ay+=k*dy}
   const m=Math.hypot(ax,ay);if(m>.0145){ax*=.0145/m;ay*=.0145/m}return[ax,ay]}
-function greenH(h,x,y){const G=greenOf(h);let v=-(G.base[0]*x+G.base[1]*y);for(const b of G.bumps){const dx=x-b.x,dy=y-b.y;v+=b.a/.607*b.s*Math.exp(-(dx*dx+dy*dy)/(2*b.s*b.s))}return v}
+function greenH(h,x,y){const G=greenOf(h);if(G.grid)return gridH(h,x,y);let v=-(G.base[0]*x+G.base[1]*y);for(const b of G.bumps){const dx=x-b.x,dy=y-b.y;v+=b.a/.607*b.s*Math.exp(-(dx*dx+dy*dy)/(2*b.s*b.s))}return v}
 // 화면 가운데 큰 글씨 (PERFECT / BIRDIE / 아깝다)
 function pop(txt,c='#fff',size=40,dur=1.4,y=.34){pops=pops.filter(p=>p.y!==y);pops.push({txt,c,size,dur,y,t:0})}
 function confetti(n=140){const C=['#e2479b','#ffd23c','#4fc3ff','#5cc06b','#ff8a3c','#ffffff','#b07cff'];for(let i=0;i<n;i++)conf.push({x:Math.random()*W,y:-20-Math.random()*H*.4,vx:(Math.random()-.5)*2.2,vy:2+Math.random()*3,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:C[i%C.length],w:6+Math.random()*6,life:3+Math.random()})}
@@ -861,21 +933,52 @@ addEventListener('resize',size);
 // ---- 중계 그래픽 ----
 let shotT=0;
 function tvShot(txt,ms=2600){const s=$('shot');s.textContent=txt;s.classList.add('on');clearTimeout(shotT);shotT=setTimeout(()=>s.classList.remove('on'),ms)}
-function hud(){const h=HOLES[hole],tt=total();$('tvHole').textContent=`HOLE ${hole+1}`;$('tvPar').textContent=`PAR ${h.par}`;$('tvYds').textContent=`${h.yds} YDS`;
+function hud(){const h=HOLES[hole],tt=total();$('tvHole').textContent=`HOLE ${hole+1}`;$('tvPar').textContent=`PAR ${h.par}`;$('tvYds').textContent=`${h.m} M`;
   $('tvToPar').textContent=mode==='ch'?'🎯':tt>0?'+'+tt:tt<0?String(tt):'E';$('tvThru').textContent=mode==='ch'?'챌린지':`${strokes}타`;
   const wm=windMs();$('tvWind').innerHTML=wm>0?`💨 <i style="transform:rotate(${Math.atan2(wind[1],wind[0])}rad)">➜</i> ${wm}m/s`:'';
   if(mode==='ch')$('tvHole').textContent='오늘의 홀';clubHud()}
 function clubHud(){if(!ball)return;const h=HOLES[hole],d=Math.hypot(h.cup[0]-ball.x,h.cup[1]-ball.y),c=curClub(),l=lie(h,ball.x,ball.y);
-  $('club').innerHTML=`<b>${c.n}</b><span>${LIE[l]||''} · 핀까지 ${c===CL.PT?Math.round(d*YD*3)+'ft':Math.round(d*YD)+'Y'}</span>`;$('club').disabled=club.list.length<2}
+  $('club').innerHTML=`<b>${c.n}</b><span>${LIE[l]||''} · 핀까지 ${mD(d)} · ${c===CL.PT&&(l==='green'||l==='fringe')?'필요 '+Math.round(needPw()*100)+'% · '+puttNote():(n=>n>1.02?'풀파워 '+Math.round(c.c*(MULT[l]||1)*windF(c).f*MU)+'m':'필요 '+Math.round(n*100)+'%'+windNote(c))(needPw())}</span>`;$('club').disabled=club.list.length<2}
+// 핀까지 보내려면 필요한 파워(1 = 끝까지 끌기). 샷은 캐리 기준(바람 제외), 퍼터는 그린 경사까지 넣어 계산
+function needPw(){const h=HOLES[hole],c=curClub(),l=lie(h,ball.x,ball.y),d=Math.hypot(h.cup[0]-ball.x,h.cup[1]-ball.y);
+  if(c!==CL.PT)return d/(c.c*(MULT[l]||1)*windF(c).f);
+  return puttPlan().p}
+// 바람: 날아가는 동안 바람이 계속 밀어서 앞뒤 성분은 비거리를, 옆 성분은 방향을 바꿈
+// 비행시간 T=2kv/G, 밀리는 거리=½·바람·T² → 캐리 = 기본 캐리 × (1 + 앞뒤바람·k/G)
+function windF(c){const h=HOLES[hole],dx=h.cup[0]-ball.x,dy=h.cup[1]-ball.y,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d,wf=c.wf||1,
+  wa=(wind[0]*ux+wind[1]*uy)*wf,wc=(-wind[0]*uy+wind[1]*ux)*wf,f=Math.max(.3,1+wa*c.k/G);
+  // 핀까지 보낼 때 옆으로 밀리는 거리: T²=(2k/G)²·v², v²=d·G/(2k·f)
+  const lat=.5*wc*(2*c.k/G)*d/f;return{f,lat}}
+function windNote(c){if(c===CL.PT)return'';const w=windF(c),m=Math.abs(w.lat*MU);return m<2?'':` · 바람 보정 ${w.lat>0?'왼쪽':'오른쪽'} ${Math.round(m)}m`}
+// 퍼트 시뮬레이션: 실제 굴림 물리(마찰·구름 저항·그린 굴곡·경사 구역)를 그대로 따라가서 멈출 자리를 구함 (컵에 빨려드는 건 빼고)
+function simPutt(a,p){const h=HOLES[hole];let x=ball.x,y=ball.y,vx=Math.cos(a)*7.5*p,vy=Math.sin(a)*7.5*p;
+  for(let i=0;i<4000;i++){x+=vx;y+=vy;const l=lie(h,x,y);if(l==='water'||l==='ob')return{x,y,bad:1};
+    const f=FR[l]||.95;vx*=f;vy*=f;let sp=Math.hypot(vx,vy);const ns=Math.max(0,sp-(RES[l]||.03));if(sp>0){vx*=ns/sp;vy*=ns/sp}
+    if(l==='green'&&ns>0){const g=greenAcc(h,x,y);vx+=g[0];vy+=g[1]}
+    if(ns>0)for(const z of h.slopes)if(inE(z.e,x,y)){vx+=z.v[0];vy+=z.v[1]}
+    if(Math.hypot(vx,vy)<.03)break}
+  return{x,y}}
+// 핀 옆에 멈추는 방향·파워 찾기: 세로로 짧/길면 파워를, 옆으로 빗나가면 방향을 고쳐 가며 반복
+let PLAN=null;
+function puttPlan(){const h=HOLES[hole],key=hole+':'+ball.x.toFixed(1)+','+ball.y.toFixed(1);if(PLAN&&PLAN.key===key)return PLAN;
+  const cx=h.cup[0],cy=h.cup[1],D=Math.hypot(cx-ball.x,cy-ball.y)||1,a0=Math.atan2(cy-ball.y,cx-ball.x),ux=Math.cos(a0),uy=Math.sin(a0);
+  let a=a0,p=.3,best=null;
+  for(let it=0;it<16;it++){const s2=simPutt(a,p),ex=s2.x-cx,ey=s2.y-cy,along=ex*ux+ey*uy,lat=-ex*uy+ey*ux,err=Math.hypot(ex,ey);
+    if(!best||err<best.err)best={a,p,err};if(err<2)break;
+    p=Math.max(.02,Math.min(1.6,p*Math.sqrt(D/Math.max(D*.2,D+along))));a-=lat/D*.9}
+  const brk=Math.sin(best.a-a0)*D,cups=brk/(CUP*2),brkM=brk*MU,up=greenH(h,cx,cy)-greenH(h,ball.x,ball.y);
+  return PLAN={key,a:best.a,p:best.p,ok:best.err<CUP*1.5,D,cups,brkM,up,ax:ball.x+Math.cos(best.a)*D,ay:ball.y+Math.sin(best.a)*D}}
+function puttNote(){const P=puttPlan(),c=Math.abs(P.cups),side=P.cups>0?'오른쪽':'왼쪽',lr=c<.3?'똑바로':`${side} ${Math.abs(P.brkM).toFixed(1)}m`;
+  const ud=Math.abs(P.up)<.15?'':P.up>0?' · 오르막':' · 내리막';return lr+ud}
 $('club').onclick=()=>{if(club.list.length<2)return;club.i=(club.i+1)%club.list.length;clubHud();tone(880,.04,'triangle',.06)};
 
 // ---- 홀 시작 ----
 function startHole(i){hole=i;newWind();const h=HOLES[i];strokes=0;ball={x:h.tee[0],y:h.tee[1],vx:0,vy:0,z:0,mode:'roll'};last={x:ball.x,y:ball.y};
   balloons=[];popped=0;sunk=false;parts=[];swing=null;tracer=[];dd.walk=null;dd.drive=null;dd.trip=null;dd.turnT=0;state='play';placeCart(h);
   terr=buildTerrain(h);club=autoClub();dd.psi=aimPsi();{const p=anchorFor(dd.psi);dd.fx=p.x;dd.fy=p.y}cam.x=ball.x;cam.y=ball.y-200;hud();
-  if(mode==='ch'){tvShot(`🎯 ${COURSES[h.cid].name} 「${h.name}」 · ${h.yds} YDS · 한 번에 핀 가까이!`,3400);say('딱 한 번! 핀에 붙여 보자~');return}
+  if(mode==='ch'){tvShot(`🎯 ${COURSES[h.cid].name} 「${h.name}」 · ${h.m}m · 한 번에 핀 가까이!`,3400);say('딱 한 번! 핀에 붙여 보자~');return}
   const wm=windMs();
-  tvShot(`HOLE ${i+1} · 「${h.name}」 · PAR ${h.par} · ${h.yds} YDS`+(wm>0?` · 바람 ${wm}m/s`:''),3200);
+  tvShot(`HOLE ${i+1} · 「${h.name}」 · PAR ${h.par} · ${h.m}m`+(wm>0?` · 바람 ${wm}m/s`:''),3200);
   say(i===0?`${COURSES[cid].name}! 「${h.name}」 파 ${h.par}, 가보자고~`:pick(LINES.start(i+1))+` (파 ${h.par})`)}
 
 // ---- 입력: 보낼 방향으로 끌었다 놓기 ----
@@ -907,7 +1010,7 @@ function launch(){const h=HOLES[hole],c=swing.club,l=lie(h,ball.x,ball.y),pw=swi
   if(q==='perfect'){pop('PERFECT!','#ffd23c',46,1.2);chime(3)}else if(q==='good')pop('GOOD','#9be36b',32,.9);
   if(pw>.85&&c.c>=500)shakeT=.35;
   const gs=()=>(Math.random()+Math.random()+Math.random()-1.5)/.5*qk,spread=(l==='rough'||l==='gorse'?.17:l==='sand'||l==='pot'?.16:.12)*(pw>.9?1.3:1),a=gs()*spread*.5,ca=Math.cos(a),sa=Math.sin(a);[ux,uy]=[ux*ca-uy*sa,ux*sa+uy*ca];
-  const carry=c.c*(MULT[l]||1)*pw*(q==='perfect'?1.06:1)*(1+gs()*(l==='rough'?.08:l==='sand'?.09:.055)),v=Math.sqrt(carry*G/(2*c.k));ball.mode='air';ball.z=0;ball.vz=c.k*v;ball.vx=ux*v;ball.vy=uy*v;ball.spin=c.sp;ball.wf=c.wf||1;ball.treeHit=null;
+  const carry=c.c*(MULT[l]||1)*pw*(1+gs()*(l==='rough'?.08:l==='sand'?.09:.055)),v=Math.sqrt(carry*G/(2*c.k));ball.mode='air';ball.z=0;ball.vz=c.k*v;ball.vx=ux*v;ball.vy=uy*v;ball.spin=c.sp;ball.wf=c.wf||1;ball.treeHit=null;
   if(l==='sand')burst(ball.x,ball.y,'#e8d08f',18)}
 
 // ---- 물리 ----
@@ -923,8 +1026,8 @@ function popCheck(){balloons.forEach(b=>{if(!b.alive)return;const dx=(ball.x-(b.
   say(popped===3?pick(LINES.triple):pick(LINES.pop(popped)),'happy',popped===3)}})}
 function stopped(){const h=HOLES[hole];ball.vx=ball.vy=0;ball.mode='roll';
   if(shotFrom){const l=lie(h,ball.x,ball.y),cd=Math.hypot(h.cup[0]-ball.x,h.cup[1]-ball.y),carry=Math.hypot(ball.x-shotFrom.x,ball.y-shotFrom.y);
-    if(shotFrom.club===CL.PT){tvShot(`퍼트 · 남은 거리 ${Math.round(cd*YD*3)}ft`)}
-    else{tvShot(`${shotFrom.club.n} · ${Math.round(carry*YD)}Y · ${LIE[l]} · 핀까지 ${l==='green'?Math.round(cd*YD*3)+'ft':Math.round(cd*YD)+'Y'}`);
+    if(shotFrom.club===CL.PT){tvShot(`퍼트 · 남은 거리 ${mD(cd)}`)}
+    else{tvShot(`${shotFrom.club.n} · ${Math.round(carry*MU)}m · ${LIE[l]} · 핀까지 ${mD(cd)}`);
       if(l==='green'&&shotFrom.lie!=='green'){say(pick(LINES.onGreen),'happy',cd<90);sCrowd(cd<60?1:cd<130?.6:.3)}
       else if(l==='sand')say(pick(LINES.sand),'scared');else if(l==='rough'&&shotFrom.lie!=='rough')say(pick(LINES.rough));else if(l==='fair'&&carry>500)say(pick(LINES.good))}
     shotFrom=null;
@@ -1043,7 +1146,7 @@ function chEnd(cd,pen){if(state==='done'&&chLast&&chLast.t>performance.now()-500
     $('chTitle').textContent=cm==null?(pen==='water'?'풍덩! 물에 빠졌어요':'OB! 밖으로 나갔어요'):cm===0?'🏆 홀인원!!!':`핀까지 ${cmTxt(cm)}`;
     $('chImg').src=cm==null||cm>1500?SCARED:HAPPY;
     $('chText').textContent=cm==null?'괜찮아요, 바로 다시 쳐 봐요!':cm===0?'전설의 한 방! 오늘 순위에 꼭 등록하세요!':better&&prevBest!=null?`오늘 내 최고 기록 경신! (${cmTxt(prevBest)} → ${cmTxt(cm)})`:cm<100?'와 거의 들어갈 뻔!':cm<300?'붙였다! 버디 찬스 거리예요':'조금만 더 가까이!';
-    $('chBest').textContent=`오늘의 홀: ${COURSES[h.cid].name} 「${h.name}」 · ${h.yds}야드 · 오늘 ${ACN.ch.tries}번째 도전`+(ACN.ch.best!=null?` · 내 최고 ${cmTxt(ACN.ch.best)}`:'');
+    $('chBest').textContent=`오늘의 홀: ${COURSES[h.cid].name} 「${h.name}」 · ${h.m}m · 오늘 ${ACN.ch.tries}번째 도전`+(ACN.ch.best!=null?` · 내 최고 ${cmTxt(ACN.ch.best)}`:'');
     $('chNick').value=myNick;$('chMsg').textContent='';$('chReg').disabled=ACN.ch.best==null;$('chM').classList.add('on');setTimeout(()=>$('chAgain').focus(),50);
     if(better){const r=cm===0?50:cm<100?10:cm<300?3:0;if(r)earn(r,cm===0?'홀인원':'핀 근처')}},cm===0?2000:700)}
 function startCh(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('on'));mode='ch';HOLES=[chHole()];scores=[];startHole(0)}
@@ -1056,9 +1159,17 @@ $('chReg').onclick=async()=>{const nick=$('chNick').value.trim(),m=$('chMsg');if
     m.textContent=j.rank===1?`🥇 오늘 챌린지 1등! (${j.players}명 중)`:`오늘 ${j.rank}위! (${j.players}명 중 · 내 최고 ${cmTxt(j.best)})`;sCrowd(j.rank<=3?1:.5)}
   catch(e){m.textContent=e.message}$('chReg').disabled=false};
 function toIntro(){mode='round';state='intro';hole=0;const h=HOLES[0];ball={x:h.tee[0],y:h.tee[1],vx:0,vy:0,z:0,mode:'roll'};terr=buildTerrain(h);tracer=[];sunk=false;$('intro').classList.add('on');renderCourses()}
-function renderCourses(){const box=$('crs');box.innerHTML='';Object.entries(COURSES).forEach(([id,C])=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',id===cid);
-  const par=C.holes.reduce((a,h)=>a+h.par,0);b.innerHTML=`<b style="font-weight:normal">${C.name} <small style="color:#8a6a55">· 파 ${par}</small></b><span>${C.sub}</span>`;
-  b.onclick=()=>{setCourse(id);try{localStorage.setItem('dada_golf_course',id)}catch(e){}renderCourses();const h=HOLES[0];hole=0;ball={x:h.tee[0],y:h.tee[1],vx:0,vy:0,z:0,mode:'roll'};terr=buildTerrain(h);tone(880,.04,'triangle',.06)};box.append(b)})}
+function renderCourses(yd=false){const box=yd?$('ydList'):$('crs');box.innerHTML='';Object.entries(COURSES).forEach(([id,C])=>{if(!!C.mine!==yd)return;const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',id===cid);
+  const par=C.holes.reduce((a,h)=>a+h.par,0),nb=document.createElement('b'),sm=document.createElement('small'),sp=document.createElement('span');nb.style.fontWeight='normal';nb.textContent=C.name+' ';sm.style.color='#8a6a55';sm.textContent='· 파 '+par;nb.append(sm);sp.textContent=C.sub;b.append(nb,sp);
+  b.onclick=()=>{setCourse(id);try{localStorage.setItem('dada_golf_course',id)}catch(e){}renderCourses(yd);const h=HOLES[0];hole=0;ball={x:h.tee[0],y:h.tee[1],vx:0,vy:0,z:0,mode:'roll'};terr=buildTerrain(h);tone(880,.04,'triangle',.06)};box.append(b)})}
+// ---- 📒 야디지북 창 ----
+let mainCid='dada';
+function openYd(){if(!COURSES[cid].mine){mainCid=cid;const f=Object.keys(COURSES).find(k=>COURSES[k].mine);if(f){setCourse(f);previewHole0()}}
+  const has=Object.values(COURSES).some(C=>C.mine);$('ydEmpty').textContent=has?'':'아직 야디지북 코스가 없어요. 🛠️ 코스 에디터에서 홀을 그려 저장하면 여기에 나와요.';$('ydStart').disabled=!has;
+  renderCourses(true);$('ydM').classList.add('on');setTimeout(()=>{const b=$('ydList').querySelector('[aria-pressed="true"]');if(b)b.scrollIntoView({block:'nearest'})},50)}
+function closeYd(){$('ydM').classList.remove('on');if(COURSES[cid].mine){setCourse(COURSES[mainCid]&&!COURSES[mainCid].mine?mainCid:'dada');previewHole0()}renderCourses()}
+$('ydBtn').onclick=()=>{tone(880,.04,'triangle',.06);openYd()};$('ydClose').onclick=closeYd;
+$('ydStart').onclick=()=>{if(!COURSES[cid].mine)return;$('ydM').classList.remove('on');$('start').onclick()};
 $('next').onclick=()=>{$('holeDone').classList.remove('on');startHole(hole+1)};
 function showEnd(){
   const tt=total(),sum=scores.reduce((a,b)=>a+b,0),par=HOLES.reduce((a,h)=>a+h.par,0);
@@ -1078,18 +1189,18 @@ function li(n,nm,sc,tpv){const l=document.createElement('li');if(nm===myNick)l.c
 let rankTab='today';
 async function showRank(tab=rankTab){rankTab=tab;const ul=$('rankList'),note=$('rankNote');ul.innerHTML='';note.textContent='불러오는 중…';$('rankM').classList.add('on');
   [['tToday','today'],['tHall','hall'],['tCh','ch']].forEach(([b,k])=>{$(b).classList.toggle('on',tab===k);$(b).setAttribute('aria-selected',tab===k)});
-  const rc=$('rankCourse');if(!rc.options.length)Object.entries(COURSES).forEach(([id,C])=>rc.append(new Option(C.name,id)));if(!rc.dataset.set){rc.value=cid}rc.hidden=tab==='ch';const c=rc.value;
+  const rc=$('rankCourse');if(!rc.options.length)Object.entries(COURSES).forEach(([id,C])=>{if(!C.mine)rc.append(new Option(C.name,id))});if(!rc.dataset.set){rc.value=cid}rc.hidden=tab==='ch';const c=rc.value;
   try{if(tab==='ch'){const j=await api('/golf/ch/rank');j.list.forEach((r,i)=>ul.append(li(i+1,r.nick,cmTxt(r.dist),null)));const h=chHole();
       note.textContent=`오늘의 홀: ${COURSES[h.cid].name} 「${h.name}」 · 핀에 가까울수록 위예요`+(j.list.length?'':' · 아직 기록이 없어요!')}
     else if(tab==='today'){const j=await api('/golf/rank?c='+c);j.list.forEach((r,i)=>ul.append(li(i+1,r.nick,r.total+'타',tp(r.toPar))));note.textContent=j.list.length?`${j.day} · 매일 밤 12시에 새로 시작해요 · 파 ${j.par}`:'아직 오늘 기록이 없어요. 첫 1등이 되어 보세요!'}
     else{const j=await api('/golf/hall?c='+c);j.counts.forEach((r,i)=>ul.append(li(i+1,r.nick,`1등 ${r.wins}번`,null)));note.textContent=(j.best?`역대 최저타: ${j.best.nick} ${j.best.total}타 (${j.best.day}) · `:'')+(j.counts.length?'하루 1등을 한 횟수예요':'아직 명예의 전당이 비어 있어요')}}
   catch(e){note.textContent='순위를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.'}}
-const rankFor=()=>{$('rankCourse').value=cid;delete $('rankCourse').dataset.set};
+const rankFor=()=>{$('rankCourse').value=COURSES[cid].mine?'dada':cid;delete $('rankCourse').dataset.set};
 $('rankBtn').onclick=()=>{rankFor();showRank(mode==='ch'?'ch':'today')};$('introRank').onclick=()=>{rankFor();showRank('today')};$('endRank').onclick=()=>{rankFor();showRank('today')};
 $('tToday').onclick=()=>showRank('today');$('tHall').onclick=()=>showRank('hall');$('tCh').onclick=()=>showRank('ch');
 $('rankCourse').onchange=()=>{$('rankCourse').dataset.set=1;showRank(rankTab==='ch'?'today':rankTab)};$('rankClose').onclick=()=>$('rankM').classList.remove('on');
 let registered=false;
-$('regBtn').onclick=async()=>{if(registered)return;const nick=$('nick').value.trim();const m=$('regMsg');
+$('regBtn').onclick=async()=>{if(registered)return;if(COURSES[cid].mine){$('regMsg').textContent='내 코스는 순위에 등록되지 않아요.';return}const nick=$('nick').value.trim();const m=$('regMsg');
   if(!/^[가-힣a-zA-Z0-9_ ]{2,10}$/.test(nick)){m.textContent='닉네임은 2~10자(한글·영문·숫자)로 적어 주세요.';return}
   $('regBtn').disabled=true;m.textContent='등록하는 중…';
   try{const j=await api('/golf/score',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nick,holes:scores,course:cid})});registered=true;myNick=nick;try{localStorage.setItem('dada_nick',nick)}catch(e){}
@@ -1101,6 +1212,10 @@ $('share').onclick=async()=>{const tt=total(),sum=scores.reduce((a,b)=>a+b,0);co
 // 화면 고정: 페이지가 밀리거나 두 번 탭으로 확대되지 않게
 document.addEventListener('touchmove',e=>{if(!e.target.closest('.card'))e.preventDefault()},{passive:false});
 ['gesturestart','gesturechange','dblclick'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
+$('myImp').onclick=()=>{const cd=codeOf($('myJson').value);if(cd){openShared(cd).then(({id,c})=>{setCourse(id);try{localStorage.setItem('dada_golf_course',id)}catch(e){}showShared(c);previewHole0();openYd()}).catch(err=>{$('myMsg').textContent='열 수 없는 링크예요: '+err.message});return}
+  try{const o=JSON.parse($('myJson').value);if(!o||!Array.isArray(o.game)||!o.game.length)throw 0;const my=JSON.parse(localStorage.getItem('dada_golf_mycourses')||'[]');
+    const c={id:Math.random().toString(36).slice(2,9),name:String(o.name||'내 코스').slice(0,20),holes:o.holes||[],game:o.game};my.push(c);localStorage.setItem('dada_golf_mycourses',JSON.stringify(my));localStorage.setItem('dada_golf_course','my_'+c.id);
+    $('myMsg').textContent='가져왔어요! 다시 불러오는 중…';setTimeout(()=>location.reload(),600)}catch(e){$('myMsg').textContent='에디터에서 복사한 코스 JSON을 붙여넣어 주세요.'}};
 $('start').onclick=()=>{$('intro').classList.remove('on');tone(1,.01);if(!muted)musicOn();setCourse(cid);scores=[];parStreak=0;startHole(0)};
 
 // ---- 코스 그림 (홀마다 한 번 미리 그려 둠) ----
@@ -1263,6 +1378,10 @@ function draw(){
 function world(h,lp){
   ctx.imageSmoothingQuality='high';ctx.drawImage(terr,0,0,h.w,h.h);
   {const bl=ball?lie(h,ball.x,ball.y):'';drawGreenFlow(h,state==='play'&&(bl==='green'||bl==='fringe'))}
+  // 경사 읽기: 이 지점을 보고 치면 경사를 타고 홀로 흘러들어가요
+  if(state==='play'&&!moving()&&curClub()===CL.PT&&ball.mode==='roll'){const P=puttPlan();if(Math.abs(P.cups)>=.3){
+    ctx.save();ctx.setLineDash([3,6]);ctx.lineWidth=2;ctx.strokeStyle='rgba(255,236,140,.9)';ctx.beginPath();ctx.moveTo(ball.x,ball.y);ctx.lineTo(P.ax,P.ay);ctx.stroke();ctx.setLineDash([]);
+    ctx.lineWidth=3;ctx.strokeStyle='#ffd23c';ctx.beginPath();ctx.arc(P.ax,P.ay,CUP*.8,0,7);ctx.stroke();ctx.beginPath();ctx.moveTo(P.ax-CUP*1.3,P.ay);ctx.lineTo(P.ax+CUP*1.3,P.ay);ctx.moveTo(P.ax,P.ay-CUP*1.3);ctx.lineTo(P.ax,P.ay+CUP*1.3);ctx.stroke();ctx.restore()}}
   // 컵 + 깃발
   const [cx,cy]=h.cup;ctx.fillStyle='rgba(0,0,0,.12)';ctx.beginPath();ctx.ellipse(cx,cy+1,CUP+5,CUP+3,0,0,7);ctx.fill();
   ctx.fillStyle='#2b1a10';ctx.beginPath();ctx.arc(cx,cy,CUP,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
@@ -1273,11 +1392,17 @@ function world(h,lp){
     else{const car=predict(pw),lx=ball.x+ux*car,ly=ball.y+uy*car;ctx.setLineDash([6,9]);ctx.lineWidth=3;ctx.strokeStyle='rgba(255,255,255,.9)';ctx.beginPath();ctx.moveTo(ball.x,ball.y);
       ctx.quadraticCurveTo((ball.x+lx)/2-uy*0,(ball.y+ly)/2-car*.18,lx,ly);ctx.stroke();ctx.setLineDash([]);
       ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(lx,ly,22,13,0,0,7);ctx.stroke();ctx.fillStyle='rgba(255,255,255,.25)';ctx.fill();
-      ctx.fillStyle='#1d2b4a';ctx.font='bold 15px system-ui';ctx.textAlign='center';const tx=`${Math.round(car*YD)}Y`;const tw=ctx.measureText(tx).width+12;rr(lx-tw/2,ly-40,tw,20,6);ctx.fill();ctx.fillStyle='#fff';ctx.fillText(tx,lx,ly-25);
+      ctx.fillStyle='#1d2b4a';ctx.font='bold 15px system-ui';ctx.textAlign='center';const tx=`${Math.round(car*MU)}m`;const tw=ctx.measureText(tx).width+12;rr(lx-tw/2,ly-40,tw,20,6);ctx.fill();ctx.fillStyle='#fff';ctx.fillText(tx,lx,ly-25);
       const v0=Math.sqrt(car*G/(2*c.k)),T=2*c.k*v0/G,wdx=.5*wind[0]*(c.wf||1)*T*T,wdy=.5*wind[1]*(c.wf||1)*T*T,wl=Math.hypot(wdx,wdy);
       if(wl>5){const wx=lx+wdx,wy=ly+wdy,ax=wdx/wl,ay=wdy/wl;ctx.strokeStyle='#bfe3ff';ctx.lineWidth=3;ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(wx,wy);ctx.stroke();ctx.setLineDash([]);
         ctx.fillStyle='#bfe3ff';ctx.strokeStyle=OUT;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(wx+ax*10,wy+ay*10);ctx.lineTo(wx-ay*7,wy+ax*7);ctx.lineTo(wx+ay*7,wy-ax*7);ctx.closePath();ctx.fill();ctx.stroke()}}
-    const gx=ball.x-26,gy=ball.y+18;rr(gx,gy,52,8,4);ctx.fillStyle='rgba(255,255,255,.8)';ctx.fill();rr(gx,gy,52*pw,8,4);ctx.fillStyle=pw<.5?'#5cc06b':pw<.8?'#f6b63c':'#e94b4b';ctx.fill();ctx.strokeStyle=OUT;ctx.lineWidth=2;rr(gx,gy,52,8,4);ctx.stroke()
+    // 파워 게이지 + 필요 파워 눈금: 눈금에 맞추면 초록, 모자라면 노랑, 넘치면 빨강
+    {const nd=needPw(),gw=84,gx=ball.x-gw/2,gy=ball.y+18,ok=Math.abs(pw-nd)<.04;
+     rr(gx,gy,gw,9,4);ctx.fillStyle='rgba(255,255,255,.85)';ctx.fill();rr(gx,gy,gw*pw,9,4);ctx.fillStyle=ok?'#5cc06b':pw<nd?'#f6b63c':'#e94b4b';ctx.fill();
+     ctx.strokeStyle=OUT;ctx.lineWidth=2;rr(gx,gy,gw,9,4);ctx.stroke();
+     const mk=gx+gw*Math.min(1,nd);ctx.strokeStyle='#13213f';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(mk,gy-5);ctx.lineTo(mk,gy+14);ctx.stroke();
+     const lb=nd>1.02?(club.i>0?`파워 ${Math.round(pw*100)}% · 핀은 더 긴 클럽으로`:`파워 ${Math.round(pw*100)}% · 끝까지 끌어도 핀 못 미침`):`파워 ${Math.round(pw*100)}% · 필요 ${Math.round(nd*100)}%`;ctx.font='bold 13px system-ui';ctx.textAlign='center';
+     const lw=ctx.measureText(lb).width+14;rr(ball.x-lw/2,gy+18,lw,19,6);ctx.fillStyle=ok?'#2f8f4e':'#13213f';ctx.fill();ctx.fillStyle='#fff';ctx.fillText(lb,ball.x,gy+32)}
     if(c!==CL.PT){const e=ringErr(ringP(drag.t0)),R0=BR+7,k=1/Math.max(.6,cam.s);ctx.lineWidth=2.5*k;ctx.setLineDash([3*k,4*k]);ctx.strokeStyle='rgba(255,255,255,.9)';ctx.beginPath();ctx.arc(ball.x,ball.y,R0,0,7);ctx.stroke();ctx.setLineDash([]);
       ctx.lineWidth=(e<5?5:3.5)*k;ctx.strokeStyle=e<5?'#ffd23c':e<13?'#9be36b':'rgba(255,255,255,.75)';ctx.beginPath();ctx.arc(ball.x,ball.y,R0+e*k,0,7);ctx.stroke()}}}
   // 공 그림자
@@ -1317,6 +1442,28 @@ function world(h,lp){
   if(cart&&dd.drive&&state!=='intro')drawCart(cart,ACN.eq.cart||'golfcart',true);
   if(state==='play'&&!moving()&&!drag&&strokes===0){const a=.5+.5*Math.sin(t*5);ctx.strokeStyle=`rgba(255,255,255,${a})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(ball.x,ball.y,BR+8+a*4,0,7);ctx.stroke()}
   parts.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,3,0,7);ctx.fill()});ctx.globalAlpha=1}
+// ---- 그린 높낮이 지도: 높은 곳 빨강 · 낮은 곳 파랑 (홀마다 한 번 계산) ----
+const hsl2rgb=(hu,sa,li)=>{const k=n=>(n+hu/30)%12,a=sa*Math.min(li,1-li),f=n=>li-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return[f(0)*255,f(8)*255,f(4)*255]};
+function hmapOf(h){if(h._hm)return h._hm;const g=h.green,R0=Math.max(g.rx,g.ry)+22,x0=g.x-R0,y0=g.y-R0,N=96,st=2*R0/N,vals=new Float32Array(N*N).fill(NaN);let lo=1e9,hi=-1e9;
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=x0+(i+.5)*st,y=y0+(j+.5)*st;if(!inE(g,x,y,3))continue;const v=greenH(h,x,y);vals[j*N+i]=v;if(v<lo)lo=v;if(v>hi)hi=v}
+  const rg=Math.max(1e-6,hi-lo),B=8,band=k=>Math.min(B-1,Math.floor((vals[k]-lo)/rg*B)),cv2=document.createElement('canvas');cv2.width=cv2.height=N;const c=cv2.getContext('2d'),im=c.createImageData(N,N);
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i,v=vals[k];if(v!==v)continue;const t=(v-lo)/rg,[r,gg,b]=hsl2rgb(240-240*t,.78,.52);
+    const b0=band(k),edge=(i<N-1&&vals[k+1]===vals[k+1]&&band(k+1)!==b0)||(j<N-1&&vals[k+N]===vals[k+N]&&band(k+N)!==b0),d=edge?.62:1;
+    im.data.set([r*d,gg*d,b*d,255],k*4)}
+  c.putImageData(im,0,0);return h._hm={cv:cv2,x0,y0,size:2*R0,flat:rg*1e3<1.2}}
+const showHmap=()=>{if(state!=='play'||overview||!ball||sunk)return false;const h=HOLES[hole],l=lie(h,ball.x,ball.y);return l==='green'||l==='fringe'};
+function drawHmap(h){const M=hmapOf(h),S2=Math.round(Math.max(96,Math.min(150,W*.29))),px=W-S2-10,py=10,k=S2/M.size,P=(x,y)=>[px+(x-M.x0)*k,py+(y-M.y0)*k];
+  ctx.save();ctx.fillStyle='rgba(19,33,63,.9)';rr(px-6,py-6,S2+12,S2+44,14);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+  ctx.save();rr(px,py,S2,S2,9);ctx.clip();ctx.fillStyle='#2c4f25';ctx.fillRect(px,py,S2,S2);ctx.imageSmoothingEnabled=true;ctx.drawImage(M.cv,px,py,S2,S2);
+  // 겨냥 지점 → 컵, 공
+  const [cx,cy]=P(h.cup[0],h.cup[1]),[bx,by]=P(ball.x,ball.y);
+  if(curClub()===CL.PT){const Q=puttPlan(),[ax,ay]=P(Q.ax,Q.ay);ctx.setLineDash([3,3]);ctx.strokeStyle='#ffd23c';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(ax,ay);ctx.stroke();ctx.setLineDash([])}
+  ctx.fillStyle='#13213f';ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,4.5,0,7);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#fff';ctx.strokeStyle='#13213f';ctx.beginPath();ctx.arc(Math.max(px+4,Math.min(px+S2-4,bx)),Math.max(py+4,Math.min(py+S2-4,by)),4.5,0,7);ctx.fill();ctx.stroke();ctx.restore();
+  // 범례
+  const ly=py+S2+10,g=ctx.createLinearGradient(px+26,0,px+S2-26,0);[0,.25,.5,.75,1].forEach(t=>{const [r,gg,b]=hsl2rgb(240-240*t,.78,.52);g.addColorStop(t,`rgb(${r|0},${gg|0},${b|0})`)});
+  ctx.fillStyle=g;rr(px+28,ly,S2-56,8,4);ctx.fill();ctx.font='600 11px system-ui,-apple-system,sans-serif';ctx.fillStyle='#fff';ctx.textAlign='left';ctx.fillText('낮음',px,ly+8);ctx.textAlign='right';ctx.fillText('높음',px+S2,ly+8);
+  ctx.textAlign='center';ctx.fillText(M.flat?'그린 높낮이 · 거의 평평':'그린 높낮이',px+S2/2,ly+25);ctx.restore()}
 function overlay(h){
   // 화면 밖 깃발 방향 표시
   {const cx2=OX+h.cup[0]*cam.s,cy2=OY+h.cup[1]*cam.s,m=30,top=70;
@@ -1324,6 +1471,7 @@ function overlay(h){
      ctx.fillStyle='rgba(255,255,255,.92)';ctx.strokeStyle=OUT;ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(ex,ey,18,0,7);ctx.fill();ctx.stroke();
      ctx.save();ctx.translate(ex,ey);ctx.rotate(a);ctx.fillStyle='#e2479b';ctx.beginPath();ctx.moveTo(28,0);ctx.lineTo(18,-7);ctx.lineTo(18,7);ctx.fill();ctx.restore();
      ctx.font='18px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('⛳',ex,ey+1);ctx.textBaseline='alphabetic'}}
+  if(showHmap())drawHmap(h);
   // 슬로모션 테두리
   if(slow>.05){ctx.fillStyle=`rgba(0,0,0,${.28*slow})`;ctx.fillRect(0,0,W,26*slow);ctx.fillRect(0,H-FOOT-26*slow+FOOT,W,26*slow)}
   // 바람 표시 (왼쪽 위, 중계 그래픽 아래)
@@ -1337,7 +1485,7 @@ function overlay(h){
       let ls=Math.min(cam.s*3,Math.max(1.2,R*1.5/(d0+60))),mxw=(ball.x+h.cup[0])/2,myw=(ball.y+h.cup[1])/2-10;
       if(d0*ls>R*1.7){mxw=h.cup[0];myw=h.cup[1]-12}                       // 다 안 들어가면 홀 쪽을 보여 줌
       const rc=cv.getBoundingClientRect(),fx=(drag.cx||0)-rc.left,fy=(drag.cy||0)-rc.top;
-      const cand=[[W-R-12,R+72],[R+12,R+184],[W-R-66,H-FOOT-R-84],[R+12,H-FOOT-R-112]];   // 중계 그래픽·바람·클럽 버튼·말풍선을 피한 네 자리
+      const cand=[[W-R-12,R+72],[R+12,R+184],[W-R-66,H-FOOT-R-84],[R+12,H-FOOT-R-112]];if(showHmap())cand.shift();   // 중계 그래픽·바람·클럽 버튼·말풍선을 피한 네 자리
       let best=cand[0],bd=-1;for(const p of cand){const q=Math.hypot(p[0]-fx,p[1]-fy);if(q>bd){bd=q;best=p}}
       const [lx,ly]=best;
       ctx.save();ctx.beginPath();ctx.arc(lx,ly,R,0,7);ctx.fillStyle='#3e6e33';ctx.fill();ctx.clip();
@@ -1380,7 +1528,7 @@ function drawMini(){const r=mm.getBoundingClientRect(),dpr=Math.min(2,devicePixe
   mx.restore();
   // 남은 거리
   const dist=Math.hypot(cx-ball.x,cy-ball.y);mx.font='600 12px system-ui,-apple-system,sans-serif';mx.textAlign='right';mx.fillStyle='#d9f0c9';
-  if(state!=='intro')mx.fillText(`⛳ 핀까지 ${dist*YD<30?Math.round(dist*YD*3)+'ft':Math.round(dist*YD)+'Y'}`,MW-8,16)}
+  if(state!=='intro')mx.fillText(`⛳ 핀까지 ${mD(dist)}`,MW-8,16)}
 
 // 공이 컵 쪽으로 굴러갈 때 슬로모션 + 줌
 function slowTarget(){if(window.__noslow)return 0;if(!ball||state!=='play'||sunk||overview)return 0;const h=HOLES[hole];if(ball.mode==='rim')return 1;if(ball.mode!=='roll')return 0;
@@ -1394,12 +1542,18 @@ function loop(now){const dt=Math.min(.05,(now-prev)/1000);prev=now;slow+=(slowTa
   conf.forEach(c=>{c.x+=c.vx*dt*60+Math.sin(c.r*3)*.6;c.y+=c.vy*dt*60;c.r+=c.vr;c.life-=dt*.45});conf=conf.filter(c=>c.life>0&&c.y<H+20);
   draw();drawMini();requestAnimationFrame(loop)}
 try{const c0=localStorage.getItem('dada_golf_course');if(c0&&COURSES[c0])setCourse(c0)}catch(e){}
-acHud();attend();renderCourses();
+function previewHole0(){const h=HOLES[0];hole=0;ball={x:h.tee[0],y:h.tee[1],vx:0,vy:0,z:0,mode:'roll'};balloons=[];terr=buildTerrain(h);cam.x=ball.x;cam.y=ball.y-200}
+function showShared(c){$('shareNote').textContent=`📒 「${c.name}」 (${c.holes.length}홀)을 야디지북에 담았어요`;setTimeout(()=>{const b=$('crs').querySelector('[aria-pressed="true"]');if(b)b.scrollIntoView({block:'nearest'})},50)}
+if(COURSES[cid].mine&&location.hash!=='#yd')setCourse('dada');   // 개인 코스는 야디지북에서만 고름
+acHud();attend();renderCourses();if(location.hash==='#yd')setTimeout(()=>openYd(),0);   // 에디터의 '야디지북에서 쳐 보기'로 왔을 때
+function openHash(){const cd=codeOf(location.hash);if(!cd)return;openShared(cd).then(({id,c})=>{if(state!=='intro')return;setCourse(id);try{localStorage.setItem('dada_golf_course',id)}catch(e){}showShared(c);previewHole0();openYd()})
+  .catch(err=>{$('shareNote').textContent='🔗 공유 링크를 열 수 없어요: '+err.message})}
+openHash();addEventListener('hashchange',()=>{if(state==='intro')openHash()});   // 게임 화면이 열린 채로 링크를 다시 열어도 동작
 size();hole=0;ball={x:HOLES[0].tee[0],y:HOLES[0].tee[1],vx:0,vy:0,z:0,mode:'roll'};balloons=[];terr=buildTerrain(HOLES[0]);cam.x=ball.x;cam.y=ball.y-200;requestAnimationFrame(loop);
 window.__golf={pop(a,b,c){pop(a,b,c);confetti(120)},get h(){return HOLES[hole]},full(){return predict(1)},course(id){setCourse(id)},ch(){startCh()},get mode(){return mode},acorn:()=>ACN,ring(q){window.__q=q},place(x,y,vx,vy){const h=HOLES[hole];ball={x:h.cup[0]+x,y:h.cup[1]+y,vx,vy,z:0,mode:'roll'};last={x:ball.x,y:ball.y};state='play';sunk=false;swing=null;dd.walk=null},
   go(i){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('on'));startHole(i)},get s(){return{hole,strokes,ball,popped,state,scores,club:club.list[club.i]}},
   shoot(dx,dy,pw){if(state!=='play'||moving())return;const d=Math.hypot(dx,dy);const c=curClub();swing={t:0,ux:dx/d,uy:dy/d,pw,hit:false,club:c,q:window.__q||'',s0:-Math.max(.25,pw)*c.sw,fin:(.6+.4*pw)*c.sw}},
-  setClub(k){const i=club.list.indexOf(k);if(i>=0)club.i=i;clubHud()},dd:()=>dd,setWind(x,y){wind=[x,y];hud()},cartSkin(k){ACN.eq.cart=k},get cart(){return cart}};
+  plan:()=>puttPlan(),setClub(k){const i=club.list.indexOf(k);if(i>=0)club.i=i;clubHud()},dd:()=>dd,setWind(x,y){wind=[x,y];hud()},cartSkin(k){ACN.eq.cart=k},get cart(){return cart}};
 })();
 </script>
 
